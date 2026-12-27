@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS societyhub_auth;
+CREATE TABLE IF NOT EXISTS societyhub_auth.users(id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(80) NOT NULL, email VARCHAR(120) NOT NULL UNIQUE, password_hash VARCHAR(200) NOT NULL, role VARCHAR(10) NOT NULL DEFAULT 'RESIDENT', flat_no VARCHAR(20), phone VARCHAR(20));
+CREATE DATABASE IF NOT EXISTS societyhub_billing;
+CREATE TABLE IF NOT EXISTS societyhub_billing.dues(id INT AUTO_INCREMENT PRIMARY KEY, resident_id INT NOT NULL, type VARCHAR(30) NOT NULL, amount DECIMAL(10,2) NOT NULL, due_date DATE NOT NULL, status VARCHAR(20) NOT NULL DEFAULT 'Unpaid');
+CREATE DATABASE IF NOT EXISTS societyhub_community;
+CREATE TABLE IF NOT EXISTS societyhub_community.notices(id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(120) NOT NULL, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS societyhub_community.events(id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(120) NOT NULL, event_date DATE NOT NULL, venue VARCHAR(80));
+CREATE TABLE IF NOT EXISTS societyhub_community.complaints(id INT AUTO_INCREMENT PRIMARY KEY, resident_id INT NOT NULL, title VARCHAR(120) NOT NULL, details TEXT, status VARCHAR(20) NOT NULL DEFAULT 'Open');
+CREATE TABLE IF NOT EXISTS societyhub_community.bookings(id INT AUTO_INCREMENT PRIMARY KEY, resident_id INT NOT NULL, facility VARCHAR(40) NOT NULL, booking_date DATE NOT NULL, slot VARCHAR(30) NOT NULL, UNIQUE(facility,booking_date,slot));
+CREATE DATABASE IF NOT EXISTS societyhub_security;
+CREATE TABLE IF NOT EXISTS societyhub_security.visitors(id INT AUTO_INCREMENT PRIMARY KEY, resident_id INT, visitor_name VARCHAR(80) NOT NULL, visit_date DATE NOT NULL, purpose VARCHAR(120), entry_time TIME, amount DECIMAL(10,2), pay_mode VARCHAR(20));
+CREATE TABLE IF NOT EXISTS societyhub_security.parking(id INT AUTO_INCREMENT PRIMARY KEY, resident_id INT NOT NULL, slot_no VARCHAR(20) NOT NULL UNIQUE, vehicle_no VARCHAR(20));
+CREATE TABLE IF NOT EXISTS societyhub_security.staff(id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(80) NOT NULL, job VARCHAR(60) NOT NULL, phone VARCHAR(20));
