@@ -5,3 +5,10 @@ dist/
 
 .vite/
 *.zip
+
+target/
+
+.vs/
+target/
+
+*.user

@@ -39,6 +39,14 @@ app.MapPost("/api/password", async (Change change, ClaimsPrincipal me) =>
     return Results.Ok(new { });
 }).RequireAuthorization();
 
+app.MapGet("/internal/emails", async (HttpContext ctx, string id) =>
+{
+    var key = app.Configuration["notify.key"];
+    if (string.IsNullOrEmpty(key) || ctx.Request.Headers["X-Key"] != key) return Results.Unauthorized();
+    using var db = Service.Db();
+    return Results.Ok(await db.QueryAsync<string>(
+        "SELECT email FROM users WHERE role='RESIDENT' AND (@id IS NULL OR @id='' OR id=@id)", new { id }));
+});
 app.Crud("residents", "users", "name,email,flat_no,phone");
 app.Run("http://localhost:5001");
 

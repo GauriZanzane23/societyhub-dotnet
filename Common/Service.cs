@@ -110,6 +110,17 @@ public static class Service
             args.Add("id", id);
             using var db = Db();
             await db.ExecuteAsync(sql, args);
+            if (id == null)
+            {
+                try
+                {
+                    if (table == "notices")
+                        await Queue.Publish("New notice: " + values.GetValueOrDefault("title"), values.GetValueOrDefault("body")?.ToString());
+                    if (table == "dues")
+                        await Queue.Publish("New bill", $"A bill of Rs. {values.GetValueOrDefault("amount")} is due on {values.GetValueOrDefault("due_date")}.", values.GetValueOrDefault("resident_id"));
+                }
+                catch (Exception e) { app.Logger.LogWarning(e, "Notification not queued"); }
+            }
             return Results.Ok(new { });
         }
 

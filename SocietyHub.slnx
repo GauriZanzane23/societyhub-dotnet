@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Auth/Auth.csproj" />
+  <Project Path="Billing/Billing.csproj" />
+  <Project Path="Common/Common.csproj" />
+  <Project Path="Community/Community.csproj" />
+  <Project Path="Security/Security.csproj" />
+</Solution>

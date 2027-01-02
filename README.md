@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏢 SocietyHub (.NET)
+# ≡ƒÅó SocietyHub (.NET)
 ### Residential society management with ASP.NET Core and React
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
@@ -11,7 +11,7 @@
 
 ---
 
-## ✨ Features
+## Γ£¿ Features
 
 | Admin | Resident |
 |---|---|
@@ -20,7 +20,7 @@
 | Post notices and events | Book clubhouse, gym, pool or lawn |
 | Record visitor payments and parking | Add visitors and change password |
 
-## 🧩 Architecture
+## ≡ƒº⌐ Architecture
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ flowchart LR
   P --> S[Security 5004] --> DS[(security DB)]
 ```
 
-## 🛠️ Tech stack
+## ≡ƒ¢á∩╕Å Tech stack
 
 | Layer | Technology |
 |---|---|
@@ -41,7 +41,7 @@ flowchart LR
 | Database | MySQL, one per service |
 | Security | Cookie authentication, PBKDF2 password hashing, role checks |
 
-## 🚀 Run on Windows
+## ≡ƒÜÇ Run on Windows
 
 Requires the .NET 10 SDK, Node 20+ and MySQL 8.
 
@@ -57,5 +57,5 @@ Requires the .NET 10 SDK, Node 20+ and MySQL 8.
    ```
 4. Open `http://localhost:5173` and log in as `admin@example.com`
 
-## 🔭 Future scope
+## ≡ƒö¡ Future scope
 Entity Framework Core, API gateway, email notifications, online payments and automated tests.
