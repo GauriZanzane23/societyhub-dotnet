@@ -49,6 +49,7 @@ public static class Service
         });
         builder.Services.AddAuthorization();
 
+        builder.Services.AddSingleton<INotificationPublisher, RabbitMqPublisher>();
         var app = builder.Build();
         app.Use(async (ctx, next) =>
         {
@@ -69,6 +70,7 @@ public static class Service
         bool owned = false, bool residentCreates = false)
     {
         var cols = columns.Split(',');
+        var publisher = app.Services.GetRequiredService<INotificationPublisher>();
         var filter = table == "users" ? " AND role='RESIDENT'" : "";
 
         app.MapGet($"/api/{name}", async (ClaimsPrincipal user) =>
@@ -115,9 +117,9 @@ public static class Service
                 try
                 {
                     if (table == "notices")
-                        await Queue.Publish("New notice: " + values.GetValueOrDefault("title"), values.GetValueOrDefault("body")?.ToString());
+                        await publisher.Publish("New notice: " + values.GetValueOrDefault("title"), values.GetValueOrDefault("body")?.ToString());
                     if (table == "dues")
-                        await Queue.Publish("New bill", $"A bill of Rs. {values.GetValueOrDefault("amount")} is due on {values.GetValueOrDefault("due_date")}.", values.GetValueOrDefault("resident_id"));
+                        await publisher.Publish("New bill", $"A bill of Rs. {values.GetValueOrDefault("amount")} is due on {values.GetValueOrDefault("due_date")}.", values.GetValueOrDefault("resident_id"));
                 }
                 catch (Exception e) { app.Logger.LogWarning(e, "Notification not queued"); }
             }

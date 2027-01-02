@@ -3,9 +3,14 @@ using System.Threading.Tasks;
 using RabbitMQ.Client;
 namespace SocietyHub;
 
-public static class Queue
+public interface INotificationPublisher
 {
-    public static async Task Publish(string subject, string message, object residentId = null)
+    Task Publish(string subject, string message, object residentId = null);
+}
+
+public class RabbitMqPublisher : INotificationPublisher
+{
+    public async Task Publish(string subject, string message, object residentId = null)
     {
         var factory = new ConnectionFactory { HostName = "localhost" };
         await using var connection = await factory.CreateConnectionAsync();
